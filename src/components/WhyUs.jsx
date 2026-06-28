@@ -58,15 +58,17 @@ export default function WhyUs() {
               className={`reveal reveal-delay-${(i % 3) + 1} bg-anthracite p-10 group
                           hover:bg-red-deep/10 transition-colors duration-300`}
             >
-              {/* Numéro */}
+              {/* Numéro — gagne en présence au survol */}
               <span className="font-serif text-5xl text-red-deep/30 font-light leading-none block mb-5
                                group-hover:text-red-deep/60 transition-colors duration-300">
                 {arg.number}
               </span>
-              {/* Filet */}
-              <span className="block w-8 h-px bg-gold mb-5" />
-              {/* Titre */}
-              <h3 className="font-serif text-xl text-cream mb-3 font-normal">{arg.title}</h3>
+              {/* Filet — s'allonge doucement au survol */}
+              <span className="block w-8 h-px bg-gold mb-5 transition-all duration-300 ease-out group-hover:w-14" />
+              {/* Titre — léger décalage au survol */}
+              <h3 className="font-serif text-xl text-cream mb-3 font-normal transition-transform duration-300 ease-out group-hover:translate-x-1">
+                {arg.title}
+              </h3>
               {/* Corps */}
               <p className="font-sans text-sm text-cream/60 leading-relaxed">{arg.body}</p>
             </div>

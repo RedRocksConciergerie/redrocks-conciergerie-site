@@ -70,7 +70,7 @@ export default function Footer() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="font-sans text-sm text-cream/55 hover:text-cream transition-colors"
+                  className="footer-link inline-block font-sans text-sm text-cream/55 hover:text-cream"
                 >
                   {link.label}
                 </a>
@@ -96,7 +96,7 @@ export default function Footer() {
             <li>
               <a
                 href="mailto:contact@redrocksconciergerie.com"
-                className="font-sans text-sm text-cream/55 hover:text-cream transition-colors break-all"
+                className="footer-link inline-block font-sans text-sm text-cream/55 hover:text-cream break-all"
               >
                 contact@redrocksconciergerie.com
               </a>
@@ -124,7 +124,7 @@ export default function Footer() {
             <a
               key={href}
               href={href}
-              className="font-sans text-xs text-cream/30 hover:text-cream/60 transition-colors"
+              className="footer-link inline-block font-sans text-xs text-cream/30 hover:text-cream/60"
             >
               {label}
             </a>

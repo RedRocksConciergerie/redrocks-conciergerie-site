@@ -54,8 +54,8 @@ export default function Pricing() {
           {PRICING_ITEMS.map((item, i) => (
             <div
               key={item.label}
-              className={`flex flex-col md:flex-row md:items-start gap-4 md:gap-8 p-8
-                ${item.highlight ? 'bg-red-deep text-cream' : 'bg-white'}
+              className={`flex flex-col md:flex-row md:items-start gap-4 md:gap-8 p-8 transition-colors duration-300
+                ${item.highlight ? 'bg-red-deep text-cream' : 'bg-white hover:bg-sand'}
                 ${i < PRICING_ITEMS.length - 1 ? 'border-b border-stone' : ''}
               `}
             >

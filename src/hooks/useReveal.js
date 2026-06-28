@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 // Hook utilitaire : ajoute la classe "visible" quand l'élément entre dans le viewport
-export function useReveal(threshold = 0.15) {
+export function useReveal(threshold = 0.1) {
   const ref = useRef(null)
 
   useEffect(() => {

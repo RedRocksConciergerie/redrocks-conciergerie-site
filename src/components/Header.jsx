@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Logo from './Logo'
+import { useActiveSection } from '../hooks/useActiveSection'
 
 const NAV_LINKS = [
   { label: 'À propos',   href: '#about'        },
@@ -9,9 +10,13 @@ const NAV_LINKS = [
   { label: 'Témoignages',href: '#temoignages'   },
 ]
 
+// Ids des sections suivies pour l'état actif de la navigation (référence stable)
+const SECTION_IDS = NAV_LINKS.map(l => l.href.slice(1))
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const active = useActiveSection(SECTION_IDS)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -52,19 +57,25 @@ export default function Header() {
 
         {/* Navigation desktop */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Navigation principale">
-          {NAV_LINKS.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`nav-link font-sans text-xs tracking-widest uppercase transition-colors duration-200 ${
-                scrolled
-                  ? 'text-anthracite hover:text-red-deep'
-                  : 'text-cream/90 hover:text-cream'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map(link => {
+            const isActive = link.href === `#${active}`
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'true' : undefined}
+                className={`nav-link font-sans text-xs tracking-widest uppercase transition-colors duration-200 ${
+                  isActive ? 'is-active' : ''
+                } ${
+                  scrolled
+                    ? `${isActive ? 'text-red-deep' : 'text-anthracite'} hover:text-red-deep`
+                    : `${isActive ? 'text-cream' : 'text-cream/90'} hover:text-cream`
+                }`}
+              >
+                {link.label}
+              </a>
+            )
+          })}
         </nav>
 
         {/* CTA desktop */}
@@ -103,12 +114,16 @@ export default function Header() {
         menuOpen ? 'max-h-screen' : 'max-h-0'
       } bg-cream/98 backdrop-blur-md`}>
         <nav className="flex flex-col px-6 py-4 gap-5 border-t border-stone">
-          {NAV_LINKS.map(link => (
+          {NAV_LINKS.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
               onClick={handleNavClick}
-              className="font-sans text-sm text-anthracite hover:text-red-deep tracking-widest uppercase transition-colors"
+              style={{ transitionDelay: menuOpen ? `${80 + i * 55}ms` : '0ms' }}
+              className={`font-sans text-sm text-anthracite hover:text-red-deep tracking-widest uppercase
+                          transition-all duration-300 ${
+                            menuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-3'
+                          }`}
             >
               {link.label}
             </a>
@@ -116,7 +131,10 @@ export default function Header() {
           <a
             href="#contact"
             onClick={handleNavClick}
-            className="btn-primary text-center mt-2"
+            style={{ transitionDelay: menuOpen ? `${80 + NAV_LINKS.length * 55}ms` : '0ms' }}
+            className={`btn-primary text-center mt-2 transition-all duration-300 ${
+              menuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-3'
+            }`}
           >
             Nous contacter
           </a>

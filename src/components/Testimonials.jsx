@@ -60,7 +60,7 @@ export default function Testimonials() {
             <blockquote
               key={t.author}
               className={`reveal reveal-delay-${i + 1} bg-white rounded-card p-8 border border-stone
-                          hover:border-stone-dk hover:shadow-soft transition-all duration-300`}
+                          hover:border-stone-dk hover:shadow-soft hover:-translate-y-1 transition-all duration-300`}
             >
               <StarRating count={t.rating} />
               {/* Guillemet */}
