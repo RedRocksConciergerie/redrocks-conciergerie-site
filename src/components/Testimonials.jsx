@@ -47,7 +47,7 @@ export default function Testimonials() {
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="testimonials-title" className="section-title mt-4 reveal reveal-delay-1">
             La parole de<br />
-            <em className="text-red-deep not-italic">nos propriétaires</em>
+            <em className="text-anthracite not-italic">nos propriétaires</em>
           </h2>
           <p className="font-sans text-xs text-anthracite/40 mt-3 italic reveal reveal-delay-2">
             Témoignages représentatifs — nous contacter pour des références vérifiées.
@@ -59,8 +59,8 @@ export default function Testimonials() {
           {TESTIMONIALS.map((t, i) => (
             <blockquote
               key={t.author}
-              className={`reveal reveal-delay-${i + 1} bg-white p-8 border border-red-light/20
-                          hover:border-red-deep/30 hover:shadow-xl transition-all duration-300`}
+              className={`reveal reveal-delay-${i + 1} bg-white rounded-card p-8 border border-stone
+                          hover:border-stone-dk hover:shadow-soft transition-all duration-300`}
             >
               <StarRating count={t.rating} />
               {/* Guillemet */}
@@ -69,7 +69,7 @@ export default function Testimonials() {
                 {t.quote}
               </p>
               {/* Auteur */}
-              <footer className="border-t border-red-light/20 pt-5">
+              <footer className="border-t border-stone pt-5">
                 <p className="font-serif text-base text-anthracite">{t.author}</p>
                 <p className="font-sans text-xs text-gold tracking-wider uppercase mt-0.5">{t.location}</p>
               </footer>

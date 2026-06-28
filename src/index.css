@@ -7,6 +7,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Garde anti-débordement horizontal (mobile inclus) */
+  html, body {
+    @apply overflow-x-hidden;
+  }
+
   body {
     @apply bg-cream text-anthracite font-sans antialiased;
   }
@@ -14,19 +19,35 @@
   h1, h2, h3, h4 {
     @apply font-serif;
   }
+
+  /* État de focus clavier cohérent et accessible */
+  :focus-visible {
+    outline: 2px solid theme('colors.red.deep');
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
-  /* Bouton principal rouge */
+  /* ===== Boutons — 3 styles seulement : principal, secondaire, lien ===== */
+
+  /* Bouton principal (accent terracotta) */
   .btn-primary {
-    @apply inline-block px-8 py-3 bg-red-deep text-cream font-sans font-medium text-sm tracking-widest uppercase
-           transition-all duration-300 hover:bg-red-warm hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-block px-8 py-3 rounded-btn bg-red-deep text-cream font-sans font-medium text-sm
+           tracking-widest uppercase transition-all duration-300
+           hover:bg-red-warm hover:shadow-soft active:translate-y-px;
   }
 
-  /* Bouton secondaire contour */
-  .btn-outline {
-    @apply inline-block px-8 py-3 border border-red-deep text-red-deep font-sans font-medium text-sm tracking-widest uppercase
-           transition-all duration-300 hover:bg-red-deep hover:text-cream;
+  /* Bouton secondaire (contour discret) */
+  .btn-secondary {
+    @apply inline-block px-8 py-3 rounded-btn border border-anthracite/30 text-anthracite font-sans font-medium
+           text-sm tracking-widest uppercase transition-all duration-300
+           hover:border-anthracite hover:bg-anthracite hover:text-cream;
+  }
+
+  /* Lien textuel */
+  .btn-link {
+    @apply inline-flex items-center gap-2 font-sans font-medium text-sm tracking-widest uppercase
+           text-red-deep transition-colors duration-300 hover:text-red-warm;
   }
 
   /* Filet doré décoratif */
@@ -44,22 +65,18 @@
     @apply font-serif text-4xl md:text-5xl text-anthracite leading-tight font-light;
   }
 
-  /* Carte service */
+  /* Carte service — bordure pierre neutre, ombre très légère */
   .service-card {
-    @apply bg-white p-8 border border-red-light/30 hover:border-red-deep/40
-           hover:shadow-xl transition-all duration-400;
+    @apply bg-white rounded-card p-8 border border-stone
+           hover:border-stone-dk hover:shadow-soft transition-all duration-400;
   }
 }
 
 @layer utilities {
-  .duration-400 {
-    transition-duration: 400ms;
-  }
-
   /* Animation fade-up pour le scroll reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
 
@@ -72,4 +89,26 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
   .reveal-delay-4 { transition-delay: 0.4s; }
+}
+
+/* ===== Accessibilité : respect de prefers-reduced-motion =====
+   Neutralise reveals, animations et défilement fluide pour les
+   utilisateurs sensibles au mouvement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

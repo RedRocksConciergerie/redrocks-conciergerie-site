@@ -4,17 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette RedRocks — roches rouges de l'Estérel
+        // Palette RedRocks — sobre, minérale, inspirée de l'Estérel
+        // Le rouge/terracotta est un ACCENT, pas une dominante.
         red: {
-          deep:    '#B23A2E', // rouge profond / terre cuite — CTA, accents
-          warm:    '#C75B45', // rouge-orangé chaud — dégradés, survols
-          light:   '#E3A493', // terracotta poudré — fonds doux
-          muted:   '#D4806D', // intermédiaire
+          deep:  '#B23A2E', // terracotta profond — CTA, accents forts
+          warm:  '#C75B45', // survols
+          light: '#E3A493', // terracotta poudré — touches douces
         },
-        cream:   '#FAF4EF', // fond de page — respiration
-        anthracite: '#2B201C', // texte principal
-        gold:    '#C8A06A', // or discret — filets, détails de luxe
-        sand:    '#F0E6DC', // fond secondaire légèrement plus soutenu
+        cream:      '#FAF4EF', // ivoire — fond de page
+        sand:       '#F1E9DF', // beige sable — fond secondaire
+        stone:      '#E4DACE', // gris pierre clair — bordures, séparateurs
+        'stone-dk': '#CBBCAB', // gris pierre soutenu — bordures actives
+        anthracite: '#2B201C', // anthracite chaud — texte, sections sombres
+        gold:       '#C8A06A', // or discret — filets, détails (parcimonie)
       },
       fontFamily: {
         serif: ['Cormorant Garamond', 'Georgia', 'serif'],
@@ -24,14 +26,26 @@ export default {
         widest2: '0.2em',
         widest3: '0.3em',
       },
+      borderRadius: {
+        // Rayons modérés et cohérents
+        card: '4px',
+        btn:  '3px',
+      },
+      boxShadow: {
+        // Ombres très légères
+        soft:   '0 1px 2px rgba(43,32,28,0.04), 0 10px 30px -18px rgba(43,32,28,0.18)',
+        'soft-lg': '0 2px 4px rgba(43,32,28,0.05), 0 20px 44px -24px rgba(43,32,28,0.22)',
+      },
+      transitionDuration: {
+        400: '400ms',
+      },
       animation: {
-        'fade-up':   'fadeUp 0.7s ease forwards',
-        'fade-in':   'fadeIn 0.6s ease forwards',
-        'parallax':  'parallax linear',
+        'fade-up': 'fadeUp 0.7s ease forwards',
+        'fade-in': 'fadeIn 0.6s ease forwards',
       },
       keyframes: {
         fadeUp: {
-          '0%':   { opacity: '0', transform: 'translateY(30px)' },
+          '0%':   { opacity: '0', transform: 'translateY(24px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         fadeIn: {

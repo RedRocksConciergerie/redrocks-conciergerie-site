@@ -15,7 +15,7 @@ export default function About() {
             <span className="gold-rule reveal reveal-delay-1 mx-0" />
             <h2 id="about-title" className="section-title mt-4 mb-8 reveal reveal-delay-1">
               Née des roches rouges<br />
-              <em className="text-red-deep not-italic">de l'Estérel</em>
+              <em className="text-anthracite not-italic">de l'Estérel</em>
             </h2>
             <div className="space-y-5 font-sans font-light text-anthracite/80 leading-relaxed text-base reveal reveal-delay-2">
               <p>
@@ -49,7 +49,9 @@ export default function About() {
                 src={MEDIA.aboutVilla}
                 alt="Villa de luxe avec piscine à débordement surplombant la Méditerranée sur la Côte d'Azur"
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                width="1200"
+                height="1500"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               {/* Léger voile chaud pour l'harmonie chromatique */}
               <div className="absolute inset-0 bg-gradient-to-t from-anthracite/30 via-transparent to-transparent" />
@@ -59,13 +61,13 @@ export default function About() {
             </div>
 
             {/* Bandeau de chiffres clés */}
-            <div className="grid grid-cols-3 border-t border-l border-red-light/30">
+            <div className="grid grid-cols-3 border-t border-l border-stone">
               {[
                 { value: '6',    label: 'Villes desservies'   },
                 { value: '24/7', label: 'Disponibilité'       },
                 { value: '20%',  label: 'Commission HT'       },
               ].map(({ value, label }) => (
-                <div key={label} className="border-r border-b border-red-light/30 p-6 text-center">
+                <div key={label} className="border-r border-b border-stone p-6 text-center">
                   <p className="font-serif text-3xl text-red-deep font-light">{value}</p>
                   <p className="font-sans text-xs text-anthracite/60 tracking-wider uppercase mt-1">{label}</p>
                 </div>

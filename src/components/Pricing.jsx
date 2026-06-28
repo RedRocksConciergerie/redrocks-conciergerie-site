@@ -41,7 +41,7 @@ export default function Pricing() {
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="pricing-title" className="section-title mt-4 reveal reveal-delay-1">
             Une rémunération<br />
-            <em className="text-red-deep not-italic">simple et juste</em>
+            <em className="text-anthracite not-italic">simple et juste</em>
           </h2>
           <p className="font-sans font-light text-anthracite/70 mt-5 leading-relaxed reveal reveal-delay-2">
             Nos honoraires sont directement indexés sur la performance de votre bien.
@@ -50,13 +50,13 @@ export default function Pricing() {
         </div>
 
         {/* Tableau tarifaire */}
-        <div className="border border-red-light/30 reveal reveal-delay-2">
+        <div className="border border-stone reveal reveal-delay-2">
           {PRICING_ITEMS.map((item, i) => (
             <div
               key={item.label}
               className={`flex flex-col md:flex-row md:items-start gap-4 md:gap-8 p-8
                 ${item.highlight ? 'bg-red-deep text-cream' : 'bg-white'}
-                ${i < PRICING_ITEMS.length - 1 ? 'border-b border-red-light/20' : ''}
+                ${i < PRICING_ITEMS.length - 1 ? 'border-b border-stone' : ''}
               `}
             >
               {/* Valeur tarifaire */}

@@ -9,9 +9,8 @@ const NAV_LINKS = [
 ]
 
 export default function Header() {
-  const [scrolled,     setScrolled]     = useState(false)
-  const [menuOpen,     setMenuOpen]     = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -90,7 +89,7 @@ export default function Header() {
       <div className={`md:hidden overflow-hidden transition-all duration-300 ${
         menuOpen ? 'max-h-screen' : 'max-h-0'
       } bg-cream/98 backdrop-blur-md`}>
-        <nav className="flex flex-col px-6 py-4 gap-5 border-t border-red-light/30">
+        <nav className="flex flex-col px-6 py-4 gap-5 border-t border-stone">
           {NAV_LINKS.map(link => (
             <a
               key={link.href}

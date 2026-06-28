@@ -105,7 +105,7 @@ export default function Services() {
           <p className="section-eyebrow reveal">Ce que nous faisons</p>
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="services-title" className="section-title mt-4 reveal reveal-delay-1">
-            Des prestations <em className="text-red-deep not-italic">complètes</em>
+            Des prestations <em className="text-anthracite not-italic">complètes</em>
           </h2>
           <p className="font-sans font-light text-anthracite/70 mt-5 leading-relaxed reveal reveal-delay-2">
             RedRocks Conciergerie prend en charge l'intégralité de l'exploitation de votre bien,

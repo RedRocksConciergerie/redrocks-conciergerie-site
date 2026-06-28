@@ -48,7 +48,7 @@ export default function Zones() {
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="zones-title" className="section-title mt-4 reveal reveal-delay-1">
             Présents sur toute<br />
-            <em className="text-red-deep not-italic">la Côte d'Azur</em>
+            <em className="text-anthracite not-italic">la Côte d'Azur</em>
           </h2>
           <p className="font-sans font-light text-anthracite/70 mt-5 leading-relaxed reveal reveal-delay-2">
             De Nice à Fréjus, notre réseau couvre les destinations les plus recherchées de la Riviera française.
@@ -58,7 +58,7 @@ export default function Zones() {
         {/* Carte stylisée — littoral réel + tracé des villes superposé */}
         <div className="reveal reveal-delay-2 mb-14">
           <div
-            className="relative w-full max-w-3xl mx-auto rounded-none overflow-hidden"
+            className="relative w-full max-w-3xl mx-auto rounded-card overflow-hidden"
             style={{ aspectRatio: '16/7' }}
           >
             {/* Fond carte — photo aérienne du littoral azuréen (Unsplash) */}
@@ -66,6 +66,8 @@ export default function Zones() {
               src={MEDIA.zonesCoast}
               alt="Littoral de la Côte d'Azur vu du ciel"
               loading="lazy"
+              width="1600"
+              height="700"
               className="absolute inset-0 w-full h-full object-cover"
             />
             {/* Voile sombre pour la lisibilité du tracé et des libellés */}
@@ -128,10 +130,10 @@ export default function Zones() {
           {ZONES.map((zone, i) => (
             <div
               key={zone.name}
-              className={`reveal reveal-delay-${(i % 3) + 1} relative p-7 border transition-all duration-300
+              className={`reveal reveal-delay-${(i % 3) + 1} relative p-7 rounded-card border transition-all duration-300
                 ${zone.featured
                   ? 'border-red-deep bg-red-deep text-cream'
-                  : 'border-red-light/30 bg-white hover:border-red-deep/40 hover:shadow-lg'
+                  : 'border-stone bg-white hover:border-stone-dk hover:shadow-soft'
                 }`}
             >
               {/* Badge */}
