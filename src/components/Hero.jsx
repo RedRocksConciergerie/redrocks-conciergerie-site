@@ -1,50 +1,68 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MEDIA } from '../data/media'
 
 export default function Hero() {
-  // Apparition douce de l'image une fois chargée ; repli sombre si erreur.
-  const [loaded, setLoaded] = useState(false)
-  const [failed, setFailed] = useState(false)
+  // La vidéo n'apparaît (en fondu) qu'une fois suffisamment chargée.
+  const [videoReady, setVideoReady] = useState(false)
+  // Respect de prefers-reduced-motion : on n'autoplay pas la vidéo.
+  const [allowVideo, setAllowVideo] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setAllowVideo(!mq.matches)
+    const onChange = e => setAllowVideo(!e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   return (
     <section
       id="hero"
-      className="relative flex items-center justify-center overflow-hidden bg-anthracite
-                 min-h-[100svh]"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-anthracite"
       aria-label="Section d'accueil"
     >
-      {/* ===== Image de fond — roches rouges de l'Estérel / Méditerranée =====
-          Le fond anthracite de la section sert de repli : aucun écran blanc
-          ni image cassée, même si le visuel ne charge pas. */}
-      {!failed && (
+      {/* ===== Fond média — image poster (base) + vidéo en fondu par-dessus =====
+          Les deux utilisent exactement le même cadrage (inset-0 + object-cover) :
+          la transition image→vidéo est invisible, sans flash ni saut. */}
+      <div className="absolute inset-0">
+        {/* Image de couverture : LCP, chargée en priorité, toujours visible dessous.
+            Sert de fond de chargement ET de repli si la vidéo ne peut pas se lire. */}
         <img
-          src={MEDIA.hero.src}
-          srcSet={MEDIA.hero.srcSet}
-          sizes="100vw"
-          alt="Roches rouges de l'Estérel plongeant dans la mer Méditerranée, près de Saint-Raphaël"
+          src={MEDIA.heroPoster}
+          alt="Littoral de la Côte d'Azur et eaux turquoise de la Méditerranée vus du ciel"
           width="1920"
           height="1080"
           fetchPriority="high"
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ objectPosition: 'center' }}
+          className="absolute inset-0 w-full h-full object-cover"
         />
-      )}
 
-      {/* Overlays premium — non uniformes : on garde les roches et la mer
-          lumineuses, on assombrit le centre (texte) et le bas (boutons). */}
-      <div className="absolute inset-0 bg-gradient-to-t from-anthracite/85 via-anthracite/25 to-anthracite/45" />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(43,32,28,0.42) 0%, rgba(43,32,28,0.12) 45%, rgba(43,32,28,0) 72%)',
-        }}
-      />
+        {/* Vidéo : apparaît en fondu une fois prête. Désactivée si mouvement réduit. */}
+        {allowVideo && (
+          <video
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onCanPlay={() => setVideoReady(true)}
+            onError={() => setVideoReady(false)}
+          >
+            <source src={MEDIA.heroVideo} type="video/mp4" />
+          </video>
+        )}
+      </div>
+
+      {/* Voilage chaud très léger (identité minérale) */}
+      <div className="absolute inset-0 bg-red-deep/5 mix-blend-multiply" />
+
+      {/* Dégradé pour la lisibilité du texte (hauteur stable, pas de saut) */}
+      <div className="absolute inset-0 bg-gradient-to-t from-anthracite/85 via-anthracite/40 to-anthracite/25" />
 
       {/* ===== Contenu héro ===== */}
       <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
@@ -111,7 +129,7 @@ export default function Hero() {
         aria-hidden="true"
       >
         <span className="text-cream/50 font-sans text-[0.65rem] tracking-widest uppercase">Découvrir</span>
-        <span className="w-px h-10 bg-gradient-to-b from-cream/50 to-transparent animate-pulse" />
+        <span className="w-px h-10 bg-gradient-to-b from-cream/50 to-transparent" />
       </div>
     </section>
   )
