@@ -1,29 +1,33 @@
 /**
- * Médias du site — URLs externes (Unsplash + Pexels)
- * ---------------------------------------------------
- * Toutes les ressources sont des liens DIRECTS, libres de droits
- * (licence Unsplash gratuite / Pexels CC0). Aucun téléchargement local.
+ * Médias du site — URLs externes (Unsplash) libres de droits
+ * (licence Unsplash gratuite). Aucun téléchargement local requis.
  *
- * Pour remplacer un visuel : changez simplement l'URL ci-dessous.
+ * Pour remplacer un visuel : changez l'URL ci-dessous.
  */
 
-// Base CDN Unsplash (sans paramètres) — w = largeur, q = qualité
+// Base CDN Unsplash — w = largeur, q = qualité
 const u = (id, w = 1600, q = 80, extra = '') =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&q=${q}&w=${w}${extra}`
 
+// Image responsive Unsplash : renvoie { src, srcSet } pour un <img> performant
+const responsive = (id, q = 60, widths = [1280, 1920, 2400]) => ({
+  src: u(id, widths[1], q),
+  srcSet: widths.map(w => `${u(id, w, q)} ${w}w`).join(', '),
+})
+
 export const MEDIA = {
-  /* HERO — vidéo plein cadre (Pexels, CC0)
-     Vue aérienne des eaux turquoise méditerranéennes · A.S. Kacar · 2560×1440 */
-  heroVideo: 'https://videos.pexels.com/video-files/34349611/14552730_2560_1440_30fps.mp4',
+  /* HERO — image principale : roches rouges méditerranéennes plongeant dans
+     une mer turquoise (massif de l'Estérel / Côte d'Azur). Photo réelle,
+     licence Unsplash libre · Ronald Vermeijs.
+     ----------------------------------------------------------------------
+     Pour utiliser VOTRE propre photo de Saint-Raphaël (Le Dramont, Agay,
+     Cap Roux…) : déposez le fichier dans public/ (ex. hero-esterel-redrocks.webp)
+     puis remplacez la ligne ci-dessous par :
+       hero: { src: '/hero-esterel-redrocks.webp', srcSet: undefined },
+  */
+  hero: responsive('photo-1764340267547-ba9f653e32d1', 60),
 
-  /* HERO — poster = image officielle de CETTE vidéo (même cadrage/scène).
-     Comme le poster et la 1re frame de la vidéo sont identiques, la transition
-     image→vidéo est invisible : plus aucun « flash » au chargement. */
-  heroPoster: 'https://images.pexels.com/videos/34349611/aerial-beach-blue-sea-coastal-34349611.jpeg?auto=compress&cs=tinysrgb&w=1920',
-
-  /* « NOTRE HISTOIRE » — roches rouges méditerranéennes (Rocce Rosse, Arbatax,
-     Sardaigne) : même roche rouge porphyrique que l'Estérel, plongeant dans la
-     mer azur. Raconte l'origine du nom « RedRocks ». · Jürgen Scheeff */
+  /* « NOTRE HISTOIRE » — roches rouges (Rocce Rosse, Sardaigne) · J. Scheeff */
   historyRocks: u('photo-1574014809010-eee047c196ab', 1200, 80, '&h=1500'),
 
   /* ZONES — fond de la « carte » côtière · littoral azuréen aérien · A. Contenseau */

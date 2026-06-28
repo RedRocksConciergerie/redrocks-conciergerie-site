@@ -7,10 +7,11 @@ export default {
         // Palette RedRocks — sobre, minérale, inspirée de l'Estérel
         // Le rouge/terracotta est un ACCENT, pas une dominante.
         red: {
-          deep:  '#B23A2E', // terracotta profond — CTA, accents forts
-          warm:  '#C75B45', // survols
+          deep:  '#9A3526', // rouge minéral profond (légèrement bordeaux) — CTA, accents
+          warm:  '#BC5740', // survols (variante plus chaude)
           light: '#E3A493', // terracotta poudré — touches douces
         },
+        terracotta: '#CB6645', // terracotta lumineux — accent de titre sur fond sombre (Hero)
         cream:      '#FAF4EF', // ivoire — fond de page
         sand:       '#F1E9DF', // beige sable — fond secondaire
         stone:      '#E4DACE', // gris pierre clair — bordures, séparateurs
