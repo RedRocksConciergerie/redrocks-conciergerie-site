@@ -56,7 +56,7 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className={`font-sans text-xs tracking-widest uppercase transition-colors duration-200 ${
+              className={`nav-link font-sans text-xs tracking-widest uppercase transition-colors duration-200 ${
                 scrolled
                   ? 'text-anthracite hover:text-red-deep'
                   : 'text-cream/90 hover:text-cream'

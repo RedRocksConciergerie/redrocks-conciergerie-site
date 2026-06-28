@@ -43,18 +43,18 @@ export default function About() {
 
           {/* Visuels / chiffres clés */}
           <div className="reveal reveal-delay-2">
-            {/* Visuel — villa de luxe surplombant la Méditerranée (Unsplash) */}
+            {/* Visuel — roches rouges méditerranéennes (origine du nom « RedRocks ») */}
             <div className="aspect-[4/5] relative overflow-hidden group">
               <img
-                src={MEDIA.aboutVilla}
-                alt="Villa de luxe avec piscine à débordement surplombant la Méditerranée sur la Côte d'Azur"
+                src={MEDIA.historyRocks}
+                alt="Roches rouges plongeant dans la mer Méditerranée, à l'image du massif de l'Estérel près de Saint-Raphaël"
                 loading="lazy"
                 width="1200"
                 height="1500"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
               />
-              {/* Léger voile chaud pour l'harmonie chromatique */}
-              <div className="absolute inset-0 bg-gradient-to-t from-anthracite/30 via-transparent to-transparent" />
+              {/* Voile chaud très léger pour l'harmonie chromatique */}
+              <div className="absolute inset-0 bg-gradient-to-t from-anthracite/25 via-transparent to-transparent" />
               {/* Filet doré décoratif en bas à droite */}
               <div className="absolute bottom-6 right-6 w-16 h-px bg-gold" />
               <div className="absolute bottom-6 right-6 w-px h-16 bg-gold" />

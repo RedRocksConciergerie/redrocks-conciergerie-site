@@ -58,7 +58,7 @@ export default function Zones() {
         {/* Carte stylisée — littoral réel + tracé des villes superposé */}
         <div className="reveal reveal-delay-2 mb-14">
           <div
-            className="relative w-full max-w-3xl mx-auto rounded-card overflow-hidden"
+            className="group relative w-full max-w-3xl mx-auto rounded-card overflow-hidden"
             style={{ aspectRatio: '16/7' }}
           >
             {/* Fond carte — photo aérienne du littoral azuréen (Unsplash) */}
@@ -68,7 +68,7 @@ export default function Zones() {
               loading="lazy"
               width="1600"
               height="700"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             />
             {/* Voile sombre pour la lisibilité du tracé et des libellés */}
             <div
@@ -132,8 +132,8 @@ export default function Zones() {
               key={zone.name}
               className={`reveal reveal-delay-${(i % 3) + 1} relative p-7 rounded-card border transition-all duration-300
                 ${zone.featured
-                  ? 'border-red-deep bg-red-deep text-cream'
-                  : 'border-stone bg-white hover:border-stone-dk hover:shadow-soft'
+                  ? 'border-red-deep bg-red-deep text-cream hover:-translate-y-1 hover:shadow-soft'
+                  : 'border-stone bg-white hover:border-stone-dk hover:shadow-soft hover:-translate-y-1'
                 }`}
             >
               {/* Badge */}
