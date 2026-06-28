@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Logo from './Logo'
 
 const NAV_LINKS = [
   { label: 'À propos',   href: '#about'        },
@@ -28,12 +29,24 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#hero" aria-label="RedRocks Conciergerie — accueil">
-          <img
-            src={scrolled ? '/logo-light.svg' : '/logo-dark.svg'}
-            alt="RedRocks Conciergerie"
-            className="h-10 md:h-12 transition-all duration-500 object-contain"
+        {/* Logo — les deux variantes empilées, fondu blanc↔noir au scroll
+            (aucun changement de src = aucun flash, aucun décalage de mise en page) */}
+        <a href="#hero" aria-label="RedRocks Conciergerie — accueil" className="relative block">
+          {/* Variante noire (fond crème après scroll) — en flux, réserve la place */}
+          <Logo
+            type="full"
+            variant="black"
+            alt=""
+            priority
+            className={`h-9 md:h-11 transition-opacity duration-500 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+          />
+          {/* Variante blanche (hero sombre) — superposée */}
+          <Logo
+            type="full"
+            variant="white"
+            alt=""
+            priority
+            className={`h-9 md:h-11 absolute inset-0 transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}
           />
         </a>
 

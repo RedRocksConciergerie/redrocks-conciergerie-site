@@ -1,3 +1,5 @@
+import Logo from './Logo'
+
 const NAV = [
   { label: 'À propos',    href: '#about'      },
   { label: 'Services',    href: '#services'   },
@@ -19,12 +21,8 @@ export default function Footer() {
 
         {/* Logo + tagline */}
         <div className="lg:col-span-1">
-          <a href="#hero" aria-label="RedRocks Conciergerie — accueil">
-            <img
-              src="/logo-dark.svg"
-              alt="RedRocks Conciergerie"
-              className="h-10 object-contain mb-5"
-            />
+          <a href="#hero" aria-label="RedRocks Conciergerie — accueil" className="inline-block mb-5">
+            <Logo type="full" variant="white" className="h-12 md:h-14" />
           </a>
           <p className="font-sans font-light text-cream/55 text-sm leading-relaxed">
             Conciergerie privée haut de gamme pour propriétés d'exception sur la Côte d'Azur.

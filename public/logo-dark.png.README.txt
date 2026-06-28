@@ -1,3 +1,0 @@
-REMPLACER CE FICHIER par le vrai logo RedRocks (version blanche sur fond sombre).
-Nom attendu : logo-dark.png (logo blanc — utilisé sur le header transparent et le footer sombre)
-Dimensions recommandées : 400 × 120 px minimum, fond transparent (PNG)
