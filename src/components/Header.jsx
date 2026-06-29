@@ -43,7 +43,7 @@ export default function Header() {
             variant="black"
             alt=""
             priority
-            className={`h-10 md:h-12 transition-opacity duration-500 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+            className={`h-9 md:h-11 transition-opacity duration-500 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
           />
           {/* Variante blanche (hero sombre) — superposée */}
           <Logo
@@ -51,7 +51,7 @@ export default function Header() {
             variant="white"
             alt=""
             priority
-            className={`h-10 md:h-12 absolute inset-0 transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}
+            className={`h-9 md:h-11 absolute inset-0 transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}
           />
         </a>
 

@@ -22,8 +22,8 @@ export default function Hero() {
       aria-label="Section d'accueil"
     >
       {/* ===== Fond média — image poster (base) + vidéo en fondu par-dessus =====
-          Les deux utilisent exactement le même cadrage (inset-0 + object-cover) :
-          la transition image→vidéo est invisible, sans flash ni saut. */}
+          Les deux utilisent exactement le même cadrage (inset-0 + object-cover),
+          ce qui élimine tout saut de mise en page entre l'image et la vidéo. */}
       <div className="absolute inset-0">
         {/* Image de couverture : LCP, chargée en priorité, toujours visible dessous.
             Sert de fond de chargement ET de repli si la vidéo ne peut pas se lire. */}
@@ -37,7 +37,8 @@ export default function Hero() {
           className="absolute inset-0 w-full h-full object-cover"
         />
 
-        {/* Vidéo : apparaît en fondu une fois prête. Désactivée si mouvement réduit. */}
+        {/* Vidéo : apparaît en fondu d'opacité une fois prête. Désactivée si
+            l'utilisateur préfère un mouvement réduit. */}
         {allowVideo && (
           <video
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
@@ -65,71 +66,65 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-anthracite/85 via-anthracite/40 to-anthracite/25" />
 
       {/* ===== Contenu héro ===== */}
-      <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-        {/* Surtitre */}
+      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <p
           className="font-sans text-xs text-gold/90 tracking-widest3 uppercase mb-6 animate-fade-in"
-          style={{ animationDelay: '0.1s', opacity: 0, animationFillMode: 'forwards' }}
+          style={{ animationDelay: '0.15s', opacity: 0, animationFillMode: 'forwards' }}
         >
-          Conciergerie privée · Saint-Raphaël & Côte d'Azur
+          Côte d'Azur · Nice · Cannes · Saint-Tropez
         </p>
 
-        {/* Titre */}
         <h1
-          className="font-serif font-light text-cream leading-[1.05] mb-6 animate-fade-up"
+          className="font-serif font-light text-cream leading-tight mb-6 animate-fade-up"
           style={{
-            fontSize: 'clamp(2.4rem, 6vw, 4.75rem)',
-            animationDelay: '0.25s',
+            fontSize: 'clamp(2.4rem, 6.5vw, 4.75rem)',
+            animationDelay: '0.3s',
             opacity: 0,
             animationFillMode: 'forwards',
           }}
         >
-          Votre bien,<br />
-          <em className="text-terracotta not-italic">confié à l'excellence.</em>
+          L'art de recevoir,<br />
+          <em className="text-red-light not-italic">confié à l'excellence.</em>
         </h1>
 
-        {/* Filet doré */}
         <span
           className="gold-rule animate-fade-in"
-          style={{ animationDelay: '0.5s', opacity: 0, animationFillMode: 'forwards' }}
+          style={{ animationDelay: '0.7s', opacity: 0, animationFillMode: 'forwards' }}
         />
 
-        {/* Sous-titre */}
         <p
-          className="font-sans font-light text-cream/85 text-base md:text-xl max-w-2xl mx-auto leading-relaxed mt-6 mb-10 animate-fade-up"
-          style={{ animationDelay: '0.45s', opacity: 0, animationFillMode: 'forwards' }}
+          className="font-sans font-light text-cream/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mt-6 mb-10 animate-fade-up"
+          style={{ animationDelay: '0.55s', opacity: 0, animationFillMode: 'forwards' }}
         >
           Conciergerie privée haut de gamme pour villas, appartements et propriétés d'exception.
-          Gestion locative courte durée, excellence opérationnelle et discrétion absolue.
+          Gestion locative courte durée, discrétion absolue.
         </p>
 
-        {/* Boutons */}
         <div
           className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up"
-          style={{ animationDelay: '0.65s', opacity: 0, animationFillMode: 'forwards' }}
+          style={{ animationDelay: '0.75s', opacity: 0, animationFillMode: 'forwards' }}
         >
           <a href="#contact" className="btn-primary">
             Confier mon bien
           </a>
           <a
             href="#services"
-            className="inline-block px-8 py-3 rounded-btn border border-cream/60 text-cream font-sans font-medium
-                       text-sm tracking-widest uppercase transition-all duration-300
-                       hover:bg-cream/15 hover:border-cream"
+            className="inline-block px-8 py-3 rounded-btn border border-cream/50 text-cream font-sans font-medium
+                       text-sm tracking-widest uppercase transition-all duration-300 hover:bg-cream/10 hover:border-cream"
           >
             Découvrir nos services
           </a>
         </div>
       </div>
 
-      {/* Indicateur de défilement — discret */}
+      {/* Indicateur de défilement — discret, sans mouvement permanent */}
       <div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in"
-        style={{ animationDelay: '1s', opacity: 0, animationFillMode: 'forwards' }}
+        style={{ animationDelay: '1.1s', opacity: 0, animationFillMode: 'forwards' }}
         aria-hidden="true"
       >
-        <span className="text-cream/50 font-sans text-[0.65rem] tracking-widest uppercase">Découvrir</span>
-        <span className="w-px h-10 bg-gradient-to-b from-cream/50 to-transparent" />
+        <span className="text-cream/45 font-sans text-[0.65rem] tracking-widest uppercase">Découvrir</span>
+        <span className="w-px h-10 bg-gradient-to-b from-cream/45 to-transparent" />
       </div>
     </section>
   )
