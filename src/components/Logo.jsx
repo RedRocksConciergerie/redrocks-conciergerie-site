@@ -34,7 +34,7 @@ export default function Logo({
       width={s.w}
       height={s.h}
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
+      fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       className={`w-auto object-contain select-none ${className}`}
       draggable="false"

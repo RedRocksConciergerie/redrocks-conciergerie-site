@@ -118,7 +118,7 @@ export default function Services() {
           {SERVICES.map((service, i) => (
             <article
               key={service.category}
-              className={`service-card reveal reveal-delay-${(i % 3) + 1}`}
+              className={`service-card group reveal reveal-delay-${(i % 3) + 1}`}
             >
               {/* Icône */}
               <div className="text-red-deep mb-5 transition-transform duration-300 group-hover:scale-110">

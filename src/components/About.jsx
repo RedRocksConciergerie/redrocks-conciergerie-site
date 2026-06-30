@@ -37,7 +37,7 @@ export default function About() {
             </div>
 
             <div className="mt-10 reveal reveal-delay-3">
-              <a href="#contact" className="btn-primary">Démarrer la conversation</a>
+              <a href="#contact" className="btn-primary">Estimer le potentiel de mon bien</a>
             </div>
           </div>
 

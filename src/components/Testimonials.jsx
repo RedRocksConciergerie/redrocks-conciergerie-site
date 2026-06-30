@@ -1,23 +1,29 @@
 import { useReveal } from '../hooks/useReveal'
 
-// Témoignages placeholder — à remplacer par de vrais avis
+/* Avis réels publiés par des voyageurs sur Airbnb (séjours dans les logements
+   gérés par RedRocks à Saint-Raphaël). Orthographe légèrement corrigée, propos
+   et sens préservés. Ce sont des avis de VOYAGEURS — la satisfaction des
+   voyageurs est la meilleure preuve de la qualité de gestion pour un propriétaire. */
 const TESTIMONIALS = [
   {
-    quote: 'RedRocks gère notre villa depuis 8 mois. La disponibilité de l\'équipe et le soin apporté à chaque détail ont dépassé nos attentes. Nos revenus locatifs ont augmenté de 35 % en haute saison.',
-    author: 'Sophie M.',
-    location: 'Propriétaire · Saint-Raphaël',
+    quote: 'Nous avons passé un séjour absolument merveilleux ! Le logement est parfaitement équipé, confortable et idéalement situé, tout près d\'une magnifique plage. Nous avons vraiment apprécié la réactivité et la gentillesse de l\'hôte, toujours très arrangeant. Une superbe expérience que nous recommandons les yeux fermés !',
+    author: 'Jean-Baptiste',
+    location: 'Voyageur · Saint-Raphaël',
+    date: 'Juin 2026',
     rating: 5,
   },
   {
-    quote: 'Une équipe sérieuse, discrète, et vraiment professionnelle. La gestion des annonces et l\'accueil des voyageurs sont irréprochables. Je peux enfin profiter de ma propriété sans aucun souci logistique.',
-    author: 'Éric & Claire B.',
-    location: 'Propriétaires · Cannes',
+    quote: 'Tout s\'est très bien passé ! Hôte réactif et très gentil. Nous recommandons cet hébergement les yeux fermés !',
+    author: 'Sophia',
+    location: 'Voyageuse · Saint-Raphaël',
+    date: 'Avril 2026',
     rating: 5,
   },
   {
-    quote: 'Jonathan et son équipe sont réactifs, transparents et passionnés par ce qu\'ils font. Je recommande RedRocks à tous les propriétaires qui cherchent un partenaire de confiance sur la Côte d\'Azur.',
-    author: 'Laurent V.',
-    location: 'Propriétaire · Saint-Tropez',
+    quote: 'Superbe emplacement, rien à redire, le logement était nickel. Je le conseille fortement.',
+    author: 'Gaëtan',
+    location: 'Voyageur · Saint-Raphaël',
+    date: 'Juin 2026',
     rating: 5,
   },
 ]
@@ -43,14 +49,21 @@ export default function Testimonials() {
 
         {/* En-tête */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="section-eyebrow reveal">Ils nous font confiance</p>
+          <p className="section-eyebrow reveal">Avis vérifiés</p>
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="testimonials-title" className="section-title mt-4 reveal reveal-delay-1">
             La parole de<br />
-            <em className="text-anthracite not-italic">nos propriétaires</em>
+            <em className="text-anthracite not-italic">nos voyageurs</em>
           </h2>
-          <p className="font-sans text-xs text-anthracite/40 mt-3 italic reveal reveal-delay-2">
-            Témoignages représentatifs — nous contacter pour des références vérifiées.
+          <p className="font-sans font-light text-anthracite/70 mt-5 leading-relaxed reveal reveal-delay-2">
+            Des séjours sans fausse note, c'est aussi votre meilleure garantie de revenus.
+            Voici ce que disent les voyageurs accueillis dans les biens que nous gérons.
+          </p>
+          <p className="inline-flex items-center gap-2 mt-5 font-sans text-xs text-anthracite/55 tracking-wider uppercase reveal reveal-delay-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-4 h-4 text-red-deep">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Avis publiés sur Airbnb
           </p>
         </div>
 
@@ -64,14 +77,17 @@ export default function Testimonials() {
             >
               <StarRating count={t.rating} />
               {/* Guillemet */}
-              <span className="font-serif text-5xl text-red-light/60 leading-none block -mt-2 mb-2">"</span>
+              <span className="font-serif text-5xl text-red-light/60 leading-none block -mt-2 mb-2" aria-hidden="true">"</span>
               <p className="font-sans font-light text-anthracite/80 leading-relaxed text-sm mb-6 italic">
                 {t.quote}
               </p>
               {/* Auteur */}
-              <footer className="border-t border-stone pt-5">
-                <p className="font-serif text-base text-anthracite">{t.author}</p>
-                <p className="font-sans text-xs text-gold tracking-wider uppercase mt-0.5">{t.location}</p>
+              <footer className="border-t border-stone pt-5 flex items-end justify-between gap-4">
+                <div>
+                  <p className="font-serif text-base text-anthracite">{t.author}</p>
+                  <p className="font-sans text-xs text-gold tracking-wider uppercase mt-0.5">{t.location}</p>
+                </div>
+                <span className="font-sans text-xs text-anthracite/40 whitespace-nowrap">{t.date}</span>
               </footer>
             </blockquote>
           ))}
