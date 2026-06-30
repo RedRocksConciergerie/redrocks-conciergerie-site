@@ -97,9 +97,6 @@
 
     <footer class="bottom">Dernière mise à jour : <span id="d"></span> · © <span id="y"></span> RedRocks Conciergerie</footer>
   </div>
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-    document.getElementById('d').textContent = new Date().toLocaleDateString('fr-FR', { year:'numeric', month:'long' });
-  </script>
+  <script src="/legal.js"></script>
 </body>
 </html>
