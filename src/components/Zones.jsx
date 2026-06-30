@@ -35,11 +35,22 @@ const ZONES = [
   },
 ]
 
+// Points de la carte stylisée — espacés et libellés alternés (haut/bas) pour
+// éviter tout chevauchement, en desktop comme en mobile.
+const MAP_POINTS = [
+  { x: 95,  y: 258, label: 'NICE',        above: true  },
+  { x: 225, y: 234, label: 'CANNES',      above: false },
+  { x: 355, y: 212, label: 'ST-TROPEZ',   above: true  },
+  { x: 470, y: 198, label: 'STE-MAXIME',  above: false },
+  { x: 595, y: 180, label: 'ST-RAPHAËL',  above: true  },
+  { x: 715, y: 164, label: 'FRÉJUS',      above: false },
+]
+
 export default function Zones() {
   const ref = useReveal()
 
   return (
-    <section id="zones" className="py-28 bg-cream" aria-labelledby="zones-title">
+    <section id="zones" className="py-28 bg-sand" aria-labelledby="zones-title">
       <div ref={ref} className="max-w-7xl mx-auto px-6">
 
         {/* En-tête */}
@@ -61,7 +72,7 @@ export default function Zones() {
             className="group relative w-full max-w-3xl mx-auto rounded-card overflow-hidden"
             style={{ aspectRatio: '16/7' }}
           >
-            {/* Fond carte — photo aérienne du littoral azuréen (Unsplash) */}
+            {/* Fond carte — photo aérienne du littoral azuréen */}
             <img
               src={MEDIA.zonesCoast}
               alt="Littoral de la Côte d'Azur vu du ciel"
@@ -77,48 +88,40 @@ export default function Zones() {
                 background: 'linear-gradient(135deg, rgba(13,30,46,0.78) 0%, rgba(26,42,58,0.62) 50%, rgba(43,32,28,0.7) 100%)',
               }}
             />
-            {/* Ligne côtière stylisée */}
+            {/* Ligne côtière stylisée + points des villes */}
             <svg
-              className="absolute inset-0 w-full h-full opacity-30"
+              className="absolute inset-0 w-full h-full"
               viewBox="0 0 800 350"
               preserveAspectRatio="xMidYMid meet"
             >
               <path
-                d="M 50 280 Q 150 240 200 260 Q 280 240 350 200 Q 420 170 480 190 Q 560 180 620 160 Q 700 140 750 150"
+                d="M 40 285 Q 160 250 230 232 Q 340 212 470 198 Q 600 182 760 158"
                 fill="none"
                 stroke="#C8A06A"
                 strokeWidth="2"
                 strokeDasharray="8 4"
+                opacity="0.55"
               />
-              {/* Points des villes */}
-              {[
-                { x: 180, y: 255, label: 'Nice' },
-                { x: 305, y: 218, label: 'Cannes' },
-                { x: 430, y: 188, label: 'St-Tropez' },
-                { x: 490, y: 192, label: 'Ste-Maxime' },
-                { x: 560, y: 178, label: 'St-Raphaël' },
-                { x: 620, y: 165, label: 'Fréjus' },
-              ].map(({ x, y, label }) => (
+              {MAP_POINTS.map(({ x, y, label, above }) => (
                 <g key={label}>
-                  <circle cx={x} cy={y} r="5" fill="#B23A2E" />
-                  <circle cx={x} cy={y} r="10" fill="#B23A2E" fillOpacity="0.3" />
+                  <circle cx={x} cy={y} r="10" fill="#B23A2E" fillOpacity="0.25" />
+                  <circle cx={x} cy={y} r="4.5" fill="#B23A2E" />
                   <text
                     x={x}
-                    y={y - 16}
+                    y={above ? y - 14 : y + 22}
                     fill="#FAF4EF"
-                    fontSize="11"
+                    fontSize="13"
                     fontFamily="Inter, sans-serif"
                     textAnchor="middle"
-                    fontWeight="400"
-                    letterSpacing="1"
+                    fontWeight="500"
+                    letterSpacing="0.5"
                   >
-                    {label.toUpperCase()}
+                    {label}
                   </text>
                 </g>
               ))}
-              {/* Mer */}
-              <text x="400" y="320" fill="#C8A06A" fontSize="12" fontFamily="Georgia, serif"
-                textAnchor="middle" fontStyle="italic" opacity="0.6">
+              <text x="400" y="332" fill="#C8A06A" fontSize="13" fontFamily="Georgia, serif"
+                textAnchor="middle" fontStyle="italic" opacity="0.7">
                 Méditerranée
               </text>
             </svg>

@@ -1,0 +1,22 @@
+# Configuration de déploiement — Netlify (site statique Vite)
+# Cloudflare Pages / Vercel : mêmes réglages via leur interface
+# (build = "npm run build", dossier publié = "dist").
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirection du sous-domaine www vers le domaine principal (sans www).
+# Netlify applique aussi cette redirection automatiquement si vous définissez
+# l'apex comme « primary domain » dans Domain settings.
+[[redirects]]
+  from = "https://www.redrocksconciergerie.com/*"
+  to = "https://redrocksconciergerie.com/:splat"
+  status = 301
+  force = true
+
+# Les en-têtes de sécurité sont définis dans `public/_headers`
+# (portable Netlify + Cloudflare Pages).

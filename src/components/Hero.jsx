@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MEDIA } from '../data/media'
+import { PRIMARY_CTA } from '../data/contact'
 
 export default function Hero() {
   // La vidéo n'apparaît (en fondu) qu'une fois suffisamment chargée.
@@ -32,7 +33,7 @@ export default function Hero() {
           alt="Littoral de la Côte d'Azur et eaux turquoise de la Méditerranée vus du ciel"
           width="1920"
           height="1080"
-          fetchPriority="high"
+          fetchpriority="high"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -83,8 +84,8 @@ export default function Hero() {
             animationFillMode: 'forwards',
           }}
         >
-          L'art de recevoir,<br />
-          <em className="text-red-light not-italic">confié à l'excellence.</em>
+          Votre bien d'exception,<br />
+          <em className="text-red-light not-italic">géré sans la moindre contrainte.</em>
         </h1>
 
         <span
@@ -96,8 +97,8 @@ export default function Hero() {
           className="font-sans font-light text-cream/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mt-6 mb-10 animate-fade-up"
           style={{ animationDelay: '0.55s', opacity: 0, animationFillMode: 'forwards' }}
         >
-          Conciergerie privée haut de gamme pour villas, appartements et propriétés d'exception.
-          Gestion locative courte durée, discrétion absolue.
+          Conciergerie privée haut de gamme sur la Côte d'Azur. Nous gérons votre location
+          courte durée de A à Z : revenus optimisés, bien protégé, voyageurs ravis.
         </p>
 
         <div
@@ -105,7 +106,7 @@ export default function Hero() {
           style={{ animationDelay: '0.75s', opacity: 0, animationFillMode: 'forwards' }}
         >
           <a href="#contact" className="btn-primary">
-            Confier mon bien
+            {PRIMARY_CTA}
           </a>
           <a
             href="#services"
