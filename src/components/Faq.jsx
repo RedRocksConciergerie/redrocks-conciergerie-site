@@ -8,7 +8,7 @@ const FAQ = [
   },
   {
     q: 'Combien coûte votre accompagnement ?',
-    a: 'Une commission de 20 % HT sur le chiffre d\'affaires locatif brut. Le ménage et la blanchisserie sont refacturés au coût réel, sans marge. Le détail figure dans la section Tarifs.',
+    a: 'Une commission de 20 % HT sur le chiffre d\'affaires locatif net (hors frais de ménage, taxes de séjour et cautions). Le ménage et la blanchisserie sont refacturés au coût réel, sans marge. Le détail figure dans la section Tarifs.',
   },
   {
     q: 'Suis-je engagé sur une longue durée ?',

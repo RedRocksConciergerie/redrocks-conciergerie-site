@@ -5,7 +5,7 @@ const PRICING_ITEMS = [
   {
     label: 'Commission de gestion',
     value: '20 % HT',
-    detail: 'Du chiffre d\'affaires locatif brut (hors frais de ménage, taxes de séjour et cautions). Calculée uniquement sur vos revenus réels.',
+    detail: 'Du chiffre d\'affaires locatif net (hors frais de ménage, taxes de séjour et cautions). Calculée uniquement sur vos revenus réels.',
     highlight: true,
   },
   {

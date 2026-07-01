@@ -125,8 +125,11 @@ export default function Footer() {
       {/* Barre de bas de page */}
       <div className="border-t border-white/5 max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row
                       items-center justify-between gap-3">
-        <p className="font-sans text-xs text-cream/30">
+        <p className="font-sans text-xs text-cream/30 text-center sm:text-left">
           © {year} RedRocks Conciergerie — Tous droits réservés
+          <span className="block mt-1 text-cream/20">
+            SAS au capital de 2 000 € · RCS Paris 106 272 347 · 47 rue Vivienne, 75002 Paris
+          </span>
         </p>
         <div className="flex gap-6">
           {[

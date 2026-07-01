@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { CONTACT, whatsappLink } from '../data/contact'
 
-const INITIAL = { name: '', email: '', phone: '', subject: 'Estimation gratuite', message: '' }
+const INITIAL = { name: '', email: '', phone: '', subject: 'Estimation gratuite', message: '', consent: false }
 
 // Icônes des coordonnées
 const IconMail = () => (
@@ -29,7 +29,10 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const handleChange = e => {
+    const { name, type, value, checked } = e.target
+    setForm(f => ({ ...f, [name]: type === 'checkbox' ? checked : value }))
+  }
 
   // Endpoint Formspree du formulaire RedRocks
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqevpoql'
@@ -41,7 +44,7 @@ export default function Contact() {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, consent: form.consent ? 'oui' : 'non' }),
       })
       if (res.ok) {
         setStatus('success')
@@ -118,8 +121,11 @@ export default function Contact() {
             <div className="mt-10 p-5 border border-white/10 reveal reveal-delay-3">
               <p className="font-sans text-xs text-cream/50 leading-relaxed">
                 <strong className="text-cream/70 font-medium">Confidentialité :</strong> vos informations sont
-                traitées exclusivement pour répondre à votre demande et ne sont jamais transmises à des tiers.
-                Engagement contractuel de confidentialité de 3 ans (Art. 12 de nos CGV).
+                traitées exclusivement pour répondre à votre demande et ne sont jamais revendues ni transmises
+                à des tiers à des fins commerciales. Détail dans notre{' '}
+                <a href="/confidentialite.html" className="underline hover:text-cream/80 transition-colors">
+                  politique de confidentialité
+                </a>.
               </p>
             </div>
           </div>
@@ -218,6 +224,24 @@ export default function Contact() {
                     className="w-full bg-white/5 border border-white/15 text-cream placeholder:text-cream/30
                                font-sans text-sm px-4 py-3 outline-none focus:border-gold transition-colors resize-none"
                   />
+                </div>
+
+                {/* Consentement RGPD */}
+                <div className="mt-5 flex items-start gap-3">
+                  <input
+                    id="consent" name="consent" type="checkbox" required
+                    checked={form.consent} onChange={handleChange}
+                    className="mt-0.5 w-4 h-4 flex-shrink-0 appearance-none border border-white/25 bg-white/5
+                               checked:bg-gold checked:border-gold cursor-pointer
+                               focus:outline-none focus-visible:ring-1 focus-visible:ring-gold transition-colors"
+                  />
+                  <label htmlFor="consent" className="font-sans text-xs text-cream/50 leading-relaxed cursor-pointer">
+                    J'accepte que mes informations soient utilisées pour traiter ma demande,
+                    conformément à la{' '}
+                    <a href="/confidentialite.html" className="underline hover:text-cream/80 transition-colors">
+                      politique de confidentialité
+                    </a>. *
+                  </label>
                 </div>
 
                 {/* Erreur */}
