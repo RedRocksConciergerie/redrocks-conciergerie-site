@@ -24,15 +24,16 @@ export default function About() {
                 symboles d'une Côte d'Azur authentique, lumineuse et intemporelle.
               </p>
               <p>
-                Fondée par Jonathan Cabart, notre conciergerie accompagne les propriétaires de biens
+                Née sur la Côte d'Azur, RedRocks Conciergerie accompagne les propriétaires de biens
                 d'exception dans la gestion locative courte durée : de la mise en ligne de l'annonce
                 à l'accueil des voyageurs, en passant par l'optimisation tarifaire et la coordination
-                de chaque prestataire.
+                de chaque prestataire. Cette connaissance intime du territoire nourrit une vision
+                exigeante du métier, où chaque détail compte.
               </p>
               <p>
                 Notre promesse : vous libérer de toutes les contraintes opérationnelles, tout en
-                préservant l'image et la valeur de votre propriété. Discrétion, disponibilité et
-                excellence sont les trois piliers de chaque engagement.
+                préservant l'image et la valeur de votre propriété. Discrétion, rigueur et
+                réactivité sont les trois piliers de chaque engagement.
               </p>
             </div>
 
@@ -63,9 +64,9 @@ export default function About() {
             {/* Bandeau de chiffres clés */}
             <div className="grid grid-cols-3 border-t border-l border-stone">
               {[
-                { value: '6',    label: 'Villes desservies'   },
-                { value: '24/7', label: 'Disponibilité'       },
-                { value: '20%',  label: 'Commission HT'       },
+                { value: '6',   label: 'Destinations Côte d\'Azur' },
+                { value: '5★',  label: 'Avis voyageurs vérifiés'   },
+                { value: '20%', label: 'Commission HT'             },
               ].map(({ value, label }) => (
                 <div key={label} className="border-r border-b border-stone p-6 text-center">
                   <p className="font-serif text-3xl text-red-deep font-light">{value}</p>

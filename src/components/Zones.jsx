@@ -1,6 +1,8 @@
 import { useReveal } from '../hooks/useReveal'
 import { MEDIA } from '../data/media'
 
+// Ordre officiel des destinations, identique sur tout le site :
+// Nice, Cannes, Fréjus, Saint-Raphaël, Sainte-Maxime, Saint-Tropez.
 const ZONES = [
   {
     name: 'Nice',
@@ -13,14 +15,9 @@ const ZONES = [
     badge: 'Prestige',
   },
   {
-    name: 'Saint-Tropez',
-    description: 'Village mythique, vieux port et plages légendaires. L\'excellence à l\'état pur.',
-    badge: 'Exclusif',
-  },
-  {
-    name: 'Sainte-Maxime',
-    description: 'Face à Saint-Tropez, calme, mer cristalline et marina de plaisance.',
-    badge: 'Balnéaire',
+    name: 'Fréjus',
+    description: 'Cité romaine, port de plaisance et accès direct au massif de l\'Estérel.',
+    badge: 'Patrimoine',
   },
   {
     name: 'Saint-Raphaël',
@@ -29,21 +26,26 @@ const ZONES = [
     featured: true,
   },
   {
-    name: 'Fréjus',
-    description: 'Cité romaine, port de plaisance et accès direct au massif de l\'Estérel.',
-    badge: 'Patrimoine',
+    name: 'Sainte-Maxime',
+    description: 'Face à Saint-Tropez, calme, mer cristalline et marina de plaisance.',
+    badge: 'Balnéaire',
+  },
+  {
+    name: 'Saint-Tropez',
+    description: 'Village mythique, vieux port et plages légendaires. L\'excellence à l\'état pur.',
+    badge: 'Exclusif',
   },
 ]
 
-// Points de la carte stylisée — espacés et libellés alternés (haut/bas) pour
-// éviter tout chevauchement, en desktop comme en mobile.
+// Points de la carte stylisée — itinéraire côtier d'est en ouest (Nice → Saint-Tropez),
+// espacés et libellés alternés (haut/bas) pour éviter tout chevauchement.
 const MAP_POINTS = [
-  { x: 95,  y: 258, label: 'NICE',        above: true  },
-  { x: 225, y: 234, label: 'CANNES',      above: false },
-  { x: 355, y: 212, label: 'ST-TROPEZ',   above: true  },
-  { x: 470, y: 198, label: 'STE-MAXIME',  above: false },
-  { x: 595, y: 180, label: 'ST-RAPHAËL',  above: true  },
-  { x: 715, y: 164, label: 'FRÉJUS',      above: false },
+  { x: 78,  y: 160, label: 'Nice',          above: true  },
+  { x: 208, y: 182, label: 'Cannes',        above: false },
+  { x: 338, y: 200, label: 'Fréjus',        above: true  },
+  { x: 462, y: 216, label: 'Saint-Raphaël', above: false },
+  { x: 590, y: 234, label: 'Sainte-Maxime', above: true  },
+  { x: 718, y: 256, label: 'Saint-Tropez',  above: false },
 ]
 
 export default function Zones() {
@@ -62,7 +64,7 @@ export default function Zones() {
             <em className="text-anthracite not-italic">la Côte d'Azur</em>
           </h2>
           <p className="font-sans font-light text-anthracite/70 mt-5 leading-relaxed reveal reveal-delay-2">
-            De Nice à Fréjus, notre réseau couvre les destinations les plus recherchées de la Riviera française.
+            De Nice à Saint-Tropez, notre réseau couvre six destinations emblématiques de la Riviera française.
           </p>
         </div>
 
@@ -72,30 +74,30 @@ export default function Zones() {
             className="group relative w-full max-w-3xl mx-auto rounded-card overflow-hidden"
             style={{ aspectRatio: '16/7' }}
           >
-            {/* Fond carte — photo aérienne du littoral azuréen */}
+            {/* Fond carte — roches rouges de l'Estérel face à la Méditerranée */}
             <img
               src={MEDIA.zonesCoast}
-              alt="Littoral de la Côte d'Azur vu du ciel"
+              alt="Roches rouges du massif de l'Estérel plongeant dans la mer Méditerranée, à Saint-Raphaël"
               loading="lazy"
               width="1600"
-              height="700"
+              height="900"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             />
-            {/* Voile sombre pour la lisibilité du tracé et des libellés */}
+            {/* Voile sombre chaud pour la lisibilité du tracé et des libellés */}
             <div
               className="absolute inset-0"
               style={{
-                background: 'linear-gradient(135deg, rgba(13,30,46,0.78) 0%, rgba(26,42,58,0.62) 50%, rgba(43,32,28,0.7) 100%)',
+                background: 'linear-gradient(135deg, rgba(30,20,16,0.72) 0%, rgba(43,32,28,0.55) 50%, rgba(30,20,16,0.72) 100%)',
               }}
             />
-            {/* Ligne côtière stylisée + points des villes */}
+            {/* Itinéraire côtier stylisé (Nice → Saint-Tropez) + points des villes */}
             <svg
               className="absolute inset-0 w-full h-full"
               viewBox="0 0 800 350"
               preserveAspectRatio="xMidYMid meet"
             >
               <path
-                d="M 40 285 Q 160 250 230 232 Q 340 212 470 198 Q 600 182 760 158"
+                d="M 36 152 Q 140 168 208 182 Q 336 202 462 216 Q 592 232 764 262"
                 fill="none"
                 stroke="#C8A06A"
                 strokeWidth="2"
@@ -108,9 +110,9 @@ export default function Zones() {
                   <circle cx={x} cy={y} r="4.5" fill="#B23A2E" />
                   <text
                     x={x}
-                    y={above ? y - 14 : y + 22}
+                    y={above ? y - 15 : y + 24}
                     fill="#FAF4EF"
-                    fontSize="13"
+                    fontSize="15"
                     fontFamily="Inter, sans-serif"
                     textAnchor="middle"
                     fontWeight="500"

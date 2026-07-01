@@ -3,24 +3,24 @@
 Visuels hébergés **localement** (fiabilité + performance, aucune dépendance CDN
 tierce pour le rendu critique). Référencés dans `src/data/media.js`.
 
-| Fichier | Usage | Remplacement |
-|---------|-------|--------------|
-| `hero-poster.jpg` | Image de couverture du Hero (LCP) + `og:image` | Déposez votre image (≈ 1920×1080) sous ce nom |
-| `esterel-roches.jpg` | Section « Notre histoire » | idem |
-| `littoral-cote-azur.jpg` | Fond de la carte des zones | idem |
+| Fichier | Usage | Source (libre de droits) |
+|---------|-------|--------------------------|
+| `hero-esterel.mp4` | Vidéo du Hero, desktop (1920×1080, 22 s, ~16 Mo) | Pexels — Elisabeth Crevolin (vidéo 4205047) |
+| `hero-esterel-540.mp4` | Vidéo du Hero, mobile (960×540, ~5 Mo) | idem (ré-encodée ffmpeg CRF 25) |
+| `hero-poster.jpg` | Image de couverture du Hero (LCP) + `og:image` — frame extraite de la vidéo | idem |
+| `esterel-roches.jpg` | Section « Notre histoire » | Unsplash |
+| `littoral-esterel.jpg` | Fond de la carte des zones (littoral de Saint-Raphaël) | Pexels — Laurent Planson Crequer (photo 29068135) |
 
-## Vidéo du Hero
+## Remplacer un média
 
-La vidéo de fond (`MEDIA.heroVideo`) est encore servie en externe (Pexels),
-faute d'outil de compression dans l'environnement de build. Pour l'héberger
-localement (recommandé pour viser Lighthouse > 90) :
+Déposez le nouveau fichier ici puis mettez à jour le chemin dans
+`src/data/media.js`. Pour la vidéo du Hero, fournissez les **deux renditions**
+(desktop + mobile). Exemple avec ffmpeg (installé via `winget install Gyan.FFmpeg`) :
 
-1. Compressez une version **1080p H.264** (≈ 2–4 Mbps, boucle courte), idéalement
-   sous **8 Mo**. Exemple avec ffmpeg :
-   ```
-   ffmpeg -i source.mp4 -vf "scale=-2:1080" -c:v libx264 -b:v 3M -an -movflags +faststart hero.mp4
-   ```
-2. Déposez le fichier ici : `public/media/hero.mp4`.
-3. Dans `src/data/media.js`, remplacez la valeur de `heroVideo` par `'/media/hero.mp4'`.
+```
+ffmpeg -i source.mp4 -an -c:v libx264 -preset slow -crf 24 -movflags +faststart hero-esterel.mp4
+ffmpeg -i source.mp4 -an -c:v libx264 -preset slow -crf 25 -vf scale=960:540 -movflags +faststart hero-esterel-540.mp4
+ffmpeg -ss 1 -i hero-esterel.mp4 -frames:v 1 -q:v 3 hero-poster.jpg
+```
 
-À défaut de vidéo, le poster local suffit : le Hero reste élégant et plus rapide.
+Visez ≤ 16 Mo pour la vidéo desktop et ≤ 6 Mo pour la mobile.

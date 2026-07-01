@@ -12,7 +12,7 @@ const NAV = [
   { label: 'Contact',   href: '#contact'    },
 ]
 
-const ZONES = ['Nice', 'Cannes', 'Saint-Tropez', 'Sainte-Maxime', 'Saint-Raphaël', 'Fréjus']
+const ZONES = ['Nice', 'Cannes', 'Fréjus', 'Saint-Raphaël', 'Sainte-Maxime', 'Saint-Tropez']
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">

@@ -8,8 +8,8 @@ const ARGUMENTS = [
   },
   {
     number: '02',
-    title: 'Disponibilité 24 / 7',
-    body: 'Urgences, incidents, questions voyageurs : notre équipe reste joignable à toute heure pour protéger votre bien et garantir l\'expérience de vos locataires.',
+    title: 'Réactivité maîtrisée',
+    body: 'Urgences, incidents, questions voyageurs : chaque situation est prise en charge rapidement, selon un protocole clair, pour protéger votre bien et préserver l\'expérience de vos locataires.',
   },
   {
     number: '03',
@@ -24,7 +24,7 @@ const ARGUMENTS = [
   {
     number: '05',
     title: 'Optimisation tarifaire',
-    body: 'Grâce à PriceLabs et à notre connaissance fine du marché azuréen, nous maximisons vos revenus locatifs en ajustant les prix en temps réel selon la demande.',
+    body: 'Vos tarifs sont ajustés régulièrement selon la saisonnalité, la demande, les événements locaux et les performances de votre logement — pour le meilleur équilibre entre occupation et revenu par séjour.',
   },
   {
     number: '06',

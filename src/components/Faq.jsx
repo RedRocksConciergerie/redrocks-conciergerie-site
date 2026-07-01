@@ -4,7 +4,7 @@ import { useReveal } from '../hooks/useReveal'
 const FAQ = [
   {
     q: 'Quels types de biens gérez-vous ?',
-    a: 'Villas, appartements et résidences secondaires destinés à la location courte durée, sur la Côte d\'Azur — de Nice à Fréjus.',
+    a: 'Villas, appartements et résidences secondaires destinés à la location courte durée, sur la Côte d\'Azur — de Nice à Saint-Tropez.',
   },
   {
     q: 'Combien coûte votre accompagnement ?',
@@ -20,7 +20,7 @@ const FAQ = [
   },
   {
     q: 'Comment mon bien est-il protégé ?',
-    a: 'Sélection des voyageurs, coordination de prestataires de confiance, contrôle du logement après chaque séjour et disponibilité 24/7 en cas d\'incident. Les dépenses d\'urgence sont plafonnées à 150 € TTC sans votre accord préalable.',
+    a: 'Sélection des voyageurs, coordination de prestataires de confiance, contrôle du logement après chaque séjour et prise en charge rapide de tout incident. Les dépenses d\'urgence sont plafonnées à 150 € TTC sans votre accord préalable.',
   },
   {
     q: 'Gérez-vous le ménage et la maintenance ?',

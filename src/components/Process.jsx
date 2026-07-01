@@ -15,7 +15,7 @@ const STEPS = [
   {
     number: '03',
     title: 'Accueil & séjours',
-    body: 'Communication avec les voyageurs, arrivées et départs, ménage et linge, assistance disponible 24/7 tout au long de chaque séjour.',
+    body: 'Communication avec les voyageurs, arrivées et départs, ménage et linge : chaque séjour est suivi de bout en bout par notre équipe.',
   },
   {
     number: '04',

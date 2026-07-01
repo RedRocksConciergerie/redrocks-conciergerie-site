@@ -14,7 +14,7 @@ const SERVICES = [
       'Création et optimisation des annonces',
       'Gestion multiplateforme (Airbnb, Booking, Abritel, VRBO)',
       'Gestion du calendrier de disponibilités',
-      'Optimisation tarifaire dynamique via PriceLabs',
+      'Optimisation tarifaire selon la saison et la demande',
     ],
   },
   {
@@ -58,7 +58,7 @@ const SERVICES = [
       'Organisation du ménage entre chaque séjour',
       'Blanchisserie et remise en état du linge',
       'Contrôle du logement post-séjour',
-      'Réassort des consommables',
+      'Consommables et préparation hôtelière',
     ],
   },
   {
@@ -70,7 +70,7 @@ const SERVICES = [
       </svg>
     ),
     items: [
-      'Disponibilité 24/7 pour les urgences',
+      'Prise en charge rapide des urgences',
       'Intervention sous 150 € sans accord préalable',
       'Coordination plombiers, électriciens, serruriers',
       'Accompagnement dans les démarches assurance',
@@ -141,6 +141,31 @@ export default function Services() {
               </ul>
             </article>
           ))}
+        </div>
+
+        {/* Bandeau — consommables & préparation hôtelière */}
+        <div className="mt-12 p-8 md:p-10 bg-white border border-stone reveal reveal-delay-2">
+          <div className="md:flex md:items-start md:gap-10">
+            <div className="md:w-64 flex-shrink-0 mb-5 md:mb-0">
+              <span className="block w-8 h-px bg-gold mb-4" />
+              <h3 className="font-serif text-xl text-anthracite font-medium leading-snug">
+                Consommables &<br className="hidden md:block" /> préparation hôtelière
+              </h3>
+            </div>
+            <div className="font-sans font-light text-sm text-anthracite/70 leading-relaxed space-y-3">
+              <p>
+                Chaque arrivée bénéficie d'une préparation aux standards de l'hôtellerie :
+                shampoing, gel douche, savon pour les mains, papier toilette, éponges, liquide
+                vaisselle et sacs-poubelle sont contrôlés à chaque passage, avec un suivi
+                régulier des stocks et du réassort.
+              </p>
+              <p>
+                L'approvisionnement est organisé selon les besoins réels de votre logement et
+                les modalités définies ensemble — pour que vos voyageurs ne manquent jamais de
+                l'essentiel, sans gaspillage ni dépense superflue.
+              </p>
+            </div>
+          </div>
         </div>
 
       </div>

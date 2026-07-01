@@ -75,7 +75,7 @@ export default function Contact() {
     },
     {
       icon: <IconPin />, label: 'Zone',
-      value: 'Nice · Cannes · Saint-Tropez · Sainte-Maxime · Saint-Raphaël · Fréjus', href: null,
+      value: 'Nice · Cannes · Fréjus · Saint-Raphaël · Sainte-Maxime · Saint-Tropez', href: null,
     },
   ].filter(Boolean)
 

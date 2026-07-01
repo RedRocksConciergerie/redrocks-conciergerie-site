@@ -7,12 +7,15 @@ export default function Hero() {
   const [videoReady, setVideoReady] = useState(false)
   // Respect de prefers-reduced-motion : on n'autoplay pas la vidéo.
   const [allowVideo, setAllowVideo] = useState(false)
+  // Rendition adaptée à l'écran : 540p sur mobile, 1080p au-delà (poids réduit).
+  const [videoSrc, setVideoSrc] = useState(null)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     setAllowVideo(!mq.matches)
     const onChange = e => setAllowVideo(!e.matches)
     mq.addEventListener('change', onChange)
+    setVideoSrc(window.matchMedia('(max-width: 767px)').matches ? MEDIA.heroVideoMobile : MEDIA.heroVideo)
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
@@ -30,7 +33,7 @@ export default function Hero() {
             Sert de fond de chargement ET de repli si la vidéo ne peut pas se lire. */}
         <img
           src={MEDIA.heroPoster}
-          alt="Littoral de la Côte d'Azur et eaux turquoise de la Méditerranée vus du ciel"
+          alt="Roches rouges de l'Estérel au soleil couchant face à la mer Méditerranée, près de Saint-Raphaël"
           width="1920"
           height="1080"
           fetchpriority="high"
@@ -40,7 +43,7 @@ export default function Hero() {
 
         {/* Vidéo : apparaît en fondu d'opacité une fois prête. Désactivée si
             l'utilisateur préfère un mouvement réduit. */}
-        {allowVideo && (
+        {allowVideo && videoSrc && (
           <video
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${
               videoReady ? 'opacity-100' : 'opacity-0'
@@ -55,7 +58,7 @@ export default function Hero() {
             onCanPlay={() => setVideoReady(true)}
             onError={() => setVideoReady(false)}
           >
-            <source src={MEDIA.heroVideo} type="video/mp4" />
+            <source src={videoSrc} type="video/mp4" />
           </video>
         )}
       </div>
@@ -64,13 +67,28 @@ export default function Hero() {
       <div className="absolute inset-0 bg-red-deep/5 mix-blend-multiply" />
 
       {/* Dégradé pour la lisibilité du texte (hauteur stable, pas de saut) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-anthracite/85 via-anthracite/40 to-anthracite/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-anthracite/85 via-anthracite/45 to-anthracite/25" />
+
+      {/* Voile radial centré sur le bloc de texte : garantit le contraste même
+          sur les frames à ciel clair, sans assombrir l'ensemble du cadre */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 65% at 50% 53%, rgba(23,14,11,0.50) 0%, rgba(23,14,11,0.32) 40%, rgba(23,14,11,0.14) 68%, rgba(23,14,11,0) 92%)',
+        }}
+      />
 
       {/* ===== Contenu héro ===== */}
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <p
-          className="font-sans text-xs text-gold/90 tracking-widest3 uppercase mb-6 animate-fade-in"
-          style={{ animationDelay: '0.15s', opacity: 0, animationFillMode: 'forwards' }}
+          className="font-sans text-xs md:text-sm font-medium text-gold tracking-widest3 uppercase mb-6 animate-fade-in"
+          style={{
+            animationDelay: '0.15s',
+            opacity: 0,
+            animationFillMode: 'forwards',
+            textShadow: '0 1px 3px rgba(20,12,10,0.85), 0 2px 14px rgba(20,12,10,0.55)',
+          }}
         >
           Côte d'Azur · Nice · Cannes · Saint-Tropez
         </p>
@@ -82,6 +100,7 @@ export default function Hero() {
             animationDelay: '0.3s',
             opacity: 0,
             animationFillMode: 'forwards',
+            textShadow: '0 2px 6px rgba(20,12,10,0.55), 0 6px 28px rgba(20,12,10,0.35)',
           }}
         >
           Votre bien d'exception,<br />
@@ -94,8 +113,13 @@ export default function Hero() {
         />
 
         <p
-          className="font-sans font-light text-cream/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mt-6 mb-10 animate-fade-up"
-          style={{ animationDelay: '0.55s', opacity: 0, animationFillMode: 'forwards' }}
+          className="font-sans font-light text-cream/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mt-6 mb-10 animate-fade-up"
+          style={{
+            animationDelay: '0.55s',
+            opacity: 0,
+            animationFillMode: 'forwards',
+            textShadow: '0 1px 4px rgba(20,12,10,0.6)',
+          }}
         >
           Conciergerie privée haut de gamme sur la Côte d'Azur. Nous gérons votre location
           courte durée de A à Z : revenus optimisés, bien protégé, voyageurs ravis.
@@ -120,7 +144,7 @@ export default function Hero() {
 
       {/* Indicateur de défilement — discret, sans mouvement permanent */}
       <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 animate-fade-in"
         style={{ animationDelay: '1.1s', opacity: 0, animationFillMode: 'forwards' }}
         aria-hidden="true"
       >
