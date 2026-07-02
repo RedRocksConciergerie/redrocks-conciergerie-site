@@ -15,8 +15,10 @@ export const MEDIA = {
   heroVideo: '/media/hero-redrocks.mp4',
   heroVideoMobile: '/media/hero-redrocks-540.mp4',
 
-  /* HERO — poster (= 1er plan de la vidéo) : LCP, image locale, affichage immédiat. */
-  heroPoster: '/media/hero-poster.jpg',
+  /* HERO — poster (= 1er plan de la vidéo) : LCP, image locale, affichage immédiat.
+     Nom versionné (« redrocks ») : l'ancien hero-poster.jpg est en cache immuable
+     1 an chez les visiteurs du site précédent. */
+  heroPoster: '/media/hero-redrocks-poster.jpg',
 
   /* « NOTRE HISTOIRE » — villa contemporaine au-dessus des roches rouges de
      l'Estérel (générée via Higgsfield/GPT Image 2, direction RedRocks). */

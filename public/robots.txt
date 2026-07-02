@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://www.redrocksconciergerie.com/sitemap.xml
+Sitemap: https://redrocksconciergerie.com/sitemap.xml
