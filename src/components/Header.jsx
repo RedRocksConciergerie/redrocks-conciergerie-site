@@ -2,13 +2,14 @@ import { useState, useEffect } from 'react'
 import Logo from './Logo'
 import { useActiveSection } from '../hooks/useActiveSection'
 
+// Ordre aligné sur le déroulé de la page (parcours de conversion)
 const NAV_LINKS = [
-  { label: 'À propos',   href: '#about'        },
   { label: 'Services',   href: '#services'      },
   { label: 'Méthode',    href: '#methode'       },
-  { label: 'Zones',      href: '#zones'         },
   { label: 'Tarifs',     href: '#tarifs'        },
   { label: 'Avis',       href: '#temoignages'   },
+  { label: 'À propos',   href: '#about'         },
+  { label: 'Zones',      href: '#zones'         },
 ]
 
 // Ids des sections suivies pour l'état actif de la navigation (référence stable)
@@ -93,7 +94,7 @@ export default function Header() {
               : 'border-cream text-cream hover:bg-cream hover:text-anthracite'
           }`}
         >
-          Estimer mon bien
+          Estimer mes revenus
         </a>
 
         {/* Burger mobile */}
@@ -142,7 +143,7 @@ export default function Header() {
               menuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-3'
             }`}
           >
-            Estimer mon bien
+            Estimer mes revenus
           </a>
         </nav>
       </div>

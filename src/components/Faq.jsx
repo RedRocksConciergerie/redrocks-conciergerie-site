@@ -8,7 +8,7 @@ const FAQ = [
   },
   {
     q: 'Combien coûte votre accompagnement ?',
-    a: 'Une commission de 20 % HT sur le chiffre d\'affaires locatif net (hors frais de ménage, taxes de séjour et cautions). Le ménage et la blanchisserie sont refacturés au coût réel, sans marge. Le détail figure dans la section Tarifs.',
+    a: 'Une commission unique de 20 % HT sur le chiffre d\'affaires locatif net (hors frais de ménage, taxes de séjour et cautions). Le ménage et la blanchisserie sont refacturés au coût réel, sans marge. Pas d\'abonnement ni de frais cachés.',
   },
   {
     q: 'Suis-je engagé sur une longue durée ?',
@@ -69,7 +69,7 @@ export default function Faq() {
         {/* CTA */}
         <div className="text-center mt-12 reveal reveal-delay-3">
           <p className="font-sans text-sm text-anthracite/70 mb-5">Une autre question ? Parlons-en directement.</p>
-          <a href="#contact" className="btn-primary">Estimer le potentiel de mon bien</a>
+          <a href="#contact" className="btn-primary">Échanger avec un conseiller</a>
         </div>
 
       </div>

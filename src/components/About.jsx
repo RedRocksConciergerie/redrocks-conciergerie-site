@@ -48,10 +48,10 @@ export default function About() {
             <div className="aspect-[4/5] relative overflow-hidden group">
               <img
                 src={MEDIA.historyRocks}
-                alt="Roches rouges plongeant dans la mer Méditerranée, à l'image du massif de l'Estérel près de Saint-Raphaël"
+                alt="Terrasse d'une villa contemporaine surplombant les roches rouges de l'Estérel et la Méditerranée"
                 loading="lazy"
                 width="1200"
-                height="1500"
+                height="1600"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
               />
               {/* Voile chaud très léger pour l'harmonie chromatique */}

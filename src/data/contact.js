@@ -22,4 +22,4 @@ export const whatsappLink = (text = 'Bonjour RedRocks, je souhaite des informati
     : null
 
 // Libellé d'appel à l'action principal, identique sur tout le site.
-export const PRIMARY_CTA = 'Estimer le potentiel de mon bien'
+export const PRIMARY_CTA = 'Estimer mes revenus'

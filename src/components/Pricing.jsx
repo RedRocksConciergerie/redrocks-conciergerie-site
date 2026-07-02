@@ -1,29 +1,18 @@
 import { useReveal } from '../hooks/useReveal'
 
-// Tarifs issus de l'Article 6 du contrat (présentés avec tact)
+// Offre volontairement simple : une commission, le ménage au réel. Les
+// modalités fines (contrat) restent dans la FAQ pour ne pas charger l'offre.
 const PRICING_ITEMS = [
   {
     label: 'Commission de gestion',
     value: '20 % HT',
-    detail: 'Du chiffre d\'affaires locatif net (hors frais de ménage, taxes de séjour et cautions). Calculée uniquement sur vos revenus réels.',
+    detail: 'Une commission unique sur votre chiffre d\'affaires locatif net. Pas d\'abonnement, pas de frais de dossier : nous ne gagnons que lorsque vous gagnez.',
     highlight: true,
   },
   {
     label: 'Ménage & blanchisserie',
-    value: 'Coût réel',
-    detail: 'Refacturés à prix coûtant sans marge. Les interventions entre chaque séjour sont organisées et coordonnées par RedRocks.',
-    highlight: false,
-  },
-  {
-    label: 'Remise de clés physique',
-    value: 'À partir de 20 € HT',
-    detail: 'Lorsqu\'une présence physique est nécessaire (badge, télécommande, accès spécifique). Selon contraintes horaires et distance.',
-    highlight: false,
-  },
-  {
-    label: 'Dépenses d\'urgence',
-    value: 'Autonomie jusqu\'à 150 € TTC',
-    detail: 'Intervention immédiate sans accord préalable pour protéger votre bien. Au-delà, votre accord est requis (sauf urgence avérée).',
+    value: 'Au réel',
+    detail: 'Refacturés à prix coûtant, sans marge. Chaque intervention entre les séjours est organisée, contrôlée et coordonnée par RedRocks.',
     highlight: false,
   },
 ]
@@ -86,24 +75,19 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Note légale */}
+        {/* Note de réassurance */}
         <div className="mt-8 p-6 bg-red-light/15 border-l-2 border-red-deep reveal reveal-delay-3">
           <p className="font-sans text-sm text-anthracite/75 leading-relaxed">
-            <strong className="text-anthracite font-medium">Durée d'engagement :</strong> contrat initial de 12 mois,
-            avec un engagement minimum de 6 mois. Résiliation possible avec un préavis d'1 mois à l'issue de la
-            période minimale. Révision tarifaire avec préavis de 30 jours.
-          </p>
-          <p className="font-sans text-sm text-anthracite/75 leading-relaxed mt-2">
-            <strong className="text-anthracite font-medium">Facturation :</strong> facture mensuelle récapitulative,
-            règlement sous 15 jours. Les loyers sont versés directement par les plateformes au propriétaire —
-            RedRocks n'encaisse aucun loyer pour votre compte.
+            <strong className="text-anthracite font-medium">Vos loyers restent chez vous :</strong> les plateformes
+            vous versent directement vos revenus. RedRocks n'encaisse aucun loyer pour votre compte et vous adresse
+            une facture mensuelle récapitulative, claire et détaillée.
           </p>
         </div>
 
         {/* CTA */}
         <div className="text-center mt-12 reveal reveal-delay-3">
           <a href="#contact" className="btn-primary">
-            Demander un devis personnalisé
+            Confier mon bien
           </a>
         </div>
 

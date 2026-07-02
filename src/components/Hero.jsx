@@ -33,7 +33,7 @@ export default function Hero() {
             Sert de fond de chargement ET de repli si la vidéo ne peut pas se lire. */}
         <img
           src={MEDIA.heroPoster}
-          alt="Roches rouges de l'Estérel au soleil couchant face à la mer Méditerranée, près de Saint-Raphaël"
+          alt="Villa contemporaine avec piscine posée sur les roches rouges de l'Estérel face à la Méditerranée, au lever du soleil"
           width="1920"
           height="1080"
           fetchpriority="high"
@@ -90,7 +90,7 @@ export default function Hero() {
             textShadow: '0 1px 3px rgba(20,12,10,0.85), 0 2px 14px rgba(20,12,10,0.55)',
           }}
         >
-          Côte d'Azur · Nice · Cannes · Saint-Tropez
+          Conciergerie haut de gamme · Côte d'Azur
         </p>
 
         <h1
@@ -121,8 +121,8 @@ export default function Hero() {
             textShadow: '0 1px 4px rgba(20,12,10,0.6)',
           }}
         >
-          Conciergerie privée haut de gamme sur la Côte d'Azur. Nous gérons votre location
-          courte durée de A à Z : revenus optimisés, bien protégé, voyageurs ravis.
+          Nous prenons en charge votre location courte durée de A à Z, de Nice à Saint-Tropez :
+          revenus optimisés, bien valorisé, voyageurs accueillis aux standards de l'hôtellerie.
         </p>
 
         <div
@@ -140,6 +140,19 @@ export default function Hero() {
             Découvrir nos services
           </a>
         </div>
+
+        {/* Bandeau de confiance — l'offre en une ligne, lisible dès l'arrivée */}
+        <p
+          className="font-sans text-xs md:text-sm text-cream/75 tracking-wider mt-9 animate-fade-in"
+          style={{
+            animationDelay: '0.9s',
+            opacity: 0,
+            animationFillMode: 'forwards',
+            textShadow: '0 1px 4px rgba(20,12,10,0.6)',
+          }}
+        >
+          Commission unique de 20 % HT&ensp;·&ensp;Ménage refacturé au réel&ensp;·&ensp;Avis voyageurs 5★
+        </p>
       </div>
 
       {/* Indicateur de défilement — discret, sans mouvement permanent */}

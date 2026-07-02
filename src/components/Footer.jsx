@@ -2,12 +2,12 @@ import Logo from './Logo'
 import { CONTACT, whatsappLink } from '../data/contact'
 
 const NAV = [
-  { label: 'À propos',  href: '#about'      },
   { label: 'Services',  href: '#services'   },
   { label: 'Méthode',   href: '#methode'    },
-  { label: 'Zones',     href: '#zones'      },
   { label: 'Tarifs',    href: '#tarifs'     },
   { label: 'Avis',      href: '#temoignages'},
+  { label: 'À propos',  href: '#about'      },
+  { label: 'Zones',     href: '#zones'      },
   { label: 'FAQ',       href: '#faq'        },
   { label: 'Contact',   href: '#contact'    },
 ]
@@ -116,7 +116,7 @@ export default function Footer() {
             <li className="font-sans text-sm text-cream/55">Côte d'Azur, France</li>
           </ul>
           <a href="#contact" className="mt-8 btn-primary inline-block text-xs">
-            Estimer mon bien
+            Estimer mes revenus
           </a>
         </div>
 

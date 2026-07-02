@@ -45,8 +45,8 @@ export default function WhyUs() {
           <p className="section-eyebrow text-gold reveal">Nos engagements</p>
           <span className="gold-rule reveal reveal-delay-1" />
           <h2 id="why-us-title" className="section-title mt-4 text-cream reveal reveal-delay-1">
-            Pourquoi choisir<br />
-            <em className="text-red-light not-italic">RedRocks ?</em>
+            Pourquoi confier votre bien<br />
+            <em className="text-red-light not-italic">à RedRocks ?</em>
           </h2>
         </div>
 

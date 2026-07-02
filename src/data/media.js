@@ -9,17 +9,22 @@
  * et mettez à jour le chemin ci-dessous.
  */
 export const MEDIA = {
-  /* HERO — vidéo plein cadre (Pexels, Elisabeth Crevolin) : roches rouges de
-     l'Estérel au soleil couchant face à la Méditerranée. 1080p desktop,
-     rendition 540p pour mobile (poids réduit). */
-  heroVideo: '/media/hero-esterel.mp4',
-  heroVideoMobile: '/media/hero-esterel-540.mp4',
+  /* HERO — film de marque 15 s en 6 plans (généré via Higgsfield/Seedance 2.0) :
+     villa sur les roches rouges, intérieurs préparés, terrasse au crépuscule,
+     final sur l'Estérel. 1080p desktop, rendition 540p pour mobile. */
+  heroVideo: '/media/hero-redrocks.mp4',
+  heroVideoMobile: '/media/hero-redrocks-540.mp4',
 
-  /* HERO — poster (= frame de la vidéo) : LCP, image locale, affichage immédiat. */
+  /* HERO — poster (= 1er plan de la vidéo) : LCP, image locale, affichage immédiat. */
   heroPoster: '/media/hero-poster.jpg',
 
-  /* « NOTRE HISTOIRE » — roches rouges méditerranéennes (origine du nom « RedRocks »). */
-  historyRocks: '/media/esterel-roches.jpg',
+  /* « NOTRE HISTOIRE » — villa contemporaine au-dessus des roches rouges de
+     l'Estérel (générée via Higgsfield/GPT Image 2, direction RedRocks). */
+  historyRocks: '/media/villa-esterel.jpg',
+
+  /* SERVICES — préparation hôtelière : linge blanc, savons, marbre
+     (générée via Higgsfield/GPT Image 2, direction RedRocks). */
+  hotelPrep: '/media/preparation-hoteliere.jpg',
 
   /* ZONES — fond de la « carte » côtière : littoral de l'Estérel à Saint-Raphaël
      (Pexels, Laurent Planson Crequer). */
